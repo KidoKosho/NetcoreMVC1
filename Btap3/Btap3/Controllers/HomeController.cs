@@ -1,6 +1,8 @@
-using System.Diagnostics;
+using Btap3.Data;
 using Btap3.Models;
+using Btap3.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace Btap3.Controllers
 {
@@ -15,7 +17,12 @@ namespace Btap3.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            var vm = new HomeIndexViewModel
+            {
+                Categories = Data.Data.Categories,
+                Products = Data.Data.Products.Where(p => p.IsNew).Take(3).ToList()
+            };
+            return View(vm);
         }
 
         public IActionResult Privacy()

@@ -1,0 +1,20 @@
+﻿<div class="card mb-3">
+    <div class="card-header fw-bold">Bán chạy</div>
+    <div class="card-body">
+        <div class="row g-3">
+            @foreach (var p in Model)
+            {
+                if (p.IsNew == true) continue;
+                <div class="col-md-3">
+                    <div class="card h-100">
+                        <img src="~/img/noicom.webp" class="card-img-top" alt="@p.Name" />
+                        <div class="card-body">
+                            <h6 class="card-title">@p.Name</h6>
+                            <div class="fw-bold">@p.Price.ToString("#,0") đ</div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

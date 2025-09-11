@@ -1,0 +1,10 @@
+﻿
+<div class="card mb-3">
+    <div class="card-header fw-bold">Danh mục sản phẩm</div>
+    <ul class="list-group list-group-flush">
+        @foreach (var c in Model)
+        {
+            <li class="list-group-item">@c.Name</li>
+        }
+    </ul>
+</div>
